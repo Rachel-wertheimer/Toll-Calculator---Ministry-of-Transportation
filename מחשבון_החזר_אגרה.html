@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מחשבון החזר אגרה</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f4f8fc;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.container{background:#fff;width:420px;padding:30px;border-radius:18px;box-shadow:0 8px 20px rgba(0,0,0,.12);text-align:center;border-top:8px solid #007bff}
+h1{color:#0056b3;margin-bottom:25px;font-size:26px}
+input{width:100%;padding:12px;margin:10px 0;border:1px solid #cfd9e6;border-radius:10px;font-size:16px;box-sizing:border-box}
+button{width:100%;padding:14px;margin-top:15px;background:#007bff;color:#fff;border:none;border-radius:10px;font-size:18px;cursor:pointer}
+button:hover{background:#0056b3}
+.result{margin-top:25px;font-size:28px;font-weight:bold;color:#0056ff}
+.error{margin-top:15px;color:red;font-weight:bold}
+.logo{width:90px;margin-bottom:15px}
+</style>
+</head>
+<body>
+<div class="container">
+<img class="logo" src="logo.png">
+<h1>מחשבון החזר אגרה</h1>
+<input type="number" id="fee" placeholder="הכנס סכום אגרה">
+<input type="date" id="startDate">
+<input type="date" id="endDate">
+<button onclick="calculateRefund()">אישור</button>
+<div class="error" id="error"></div>
+<div class="result" id="result"></div>
+</div>
+<script>
+function calculateRefund(){
+ let fee=parseFloat(document.getElementById("fee").value);
+ let s=document.getElementById("startDate").value;
+ let e=document.getElementById("endDate").value;
+ let error=document.getElementById("error");
+ let result=document.getElementById("result");
+ error.innerHTML=""; result.innerHTML="";
+ if(isNaN(fee)||fee<=0){error.innerHTML="יש להזין סכום אגרה תקין";return;}
+ if(!s||!e){error.innerHTML="יש להזין שני תאריכים";return;}
+ let startDate=new Date(s), endDate=new Date(e);
+ if(startDate>=endDate){error.innerHTML="תאריך התחלה חייב להיות לפני תאריך סיום";return;}
+ let diffDays=Math.ceil((endDate-startDate)/(1000*60*60*24));
+ let refund=(fee/365)*diffDays;
+ result.innerHTML="₪ "+refund.toFixed(2);
+}
+</script>
+</body>
+</html>
